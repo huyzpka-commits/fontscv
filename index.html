@@ -6,211 +6,336 @@
     <title>Freex - Convert Font Việt Hóa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <div class="sparkles-container" id="sparkles"></div>
-    
-    <header class="app-header">
-        <div class="header-brand">
-            <div class="logo">
-                <span class="logo-icon">F</span>
-                <span class="logo-text">Freex</span>
-            </div>
-            <p class="tagline">Convert Font Việt Hóa Pro</p>
+<body class="bg-[#0b0b14] text-[#e2e8f0] font-body antialiased">
+
+    <!-- Marquee -->
+    <div class="relative overflow-hidden border-b border-[#1e1e3a] py-2 bg-[#0b0b14]">
+        <div class="animate-marquee flex gap-8 whitespace-nowrap">
+            <span class="text-sm font-mono text-slate-400 tracking-widest uppercase">Freex Convert Font Việt Hóa</span>
+            <span class="text-cyan-400">✦</span>
+            <span class="text-sm font-mono text-slate-400 tracking-widest uppercase">Hỗ trợ TTF · OTF · WOFF · WOFF2</span>
+            <span class="text-pink-400">✦</span>
+            <span class="text-sm font-mono text-slate-400 tracking-widest uppercase">Phân tích glyph tiếng Việt</span>
+            <span class="text-purple-400">✦</span>
+            <span class="text-sm font-mono text-slate-400 tracking-widest uppercase">AI Scan & Nhận diện phông chữ</span>
+            <span class="text-emerald-400">✦</span>
+            <span class="text-sm font-mono text-slate-400 tracking-widest uppercase">Batch xử lý hàng loạt</span>
+            <span class="text-cyan-400">✦</span>
+            <span class="text-sm font-mono text-slate-400 tracking-widest uppercase">Freex Convert Font Việt Hóa</span>
+            <span class="text-pink-400">✦</span>
+            <span class="text-sm font-mono text-slate-400 tracking-widest uppercase">Hỗ trợ TTF · OTF · WOFF · WOFF2</span>
+            <span class="text-purple-400">✦</span>
+            <span class="text-sm font-mono text-slate-400 tracking-widest uppercase">Phân tích glyph tiếng Việt</span>
+            <span class="text-emerald-400">✦</span>
+            <span class="text-sm font-mono text-slate-400 tracking-widest uppercase">AI Scan & Nhận diện phông chữ</span>
+            <span class="text-cyan-400">✦</span>
+            <span class="text-sm font-mono text-slate-400 tracking-widest uppercase">Batch xử lý hàng loạt</span>
+            <span class="text-pink-400">✦</span>
         </div>
-        <nav class="header-nav">
-            <button class="nav-btn active" data-tab="upload">Tải lên</button>
-            <button class="nav-btn" data-tab="preview">Preview</button>
-            <button class="nav-btn" data-tab="glyphs">Glyph</button>
-            <button class="nav-btn" data-tab="ai-scan">AI Scan</button>
-            <button class="nav-btn" data-tab="batch">Batch</button>
-        </nav>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header sticky top-0 z-50 border-b border-[#1e1e3a] bg-[#0b0b14]/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-[#1b1b35] border border-[#1e1e3a] glow-card-pink-hover">
+                    <span class="font-heading text-lg font-bold text-white">F</span>
+                </div>
+                <div>
+                    <h1 class="font-heading text-xl font-bold tracking-tight text-slate-100">
+                        Freex <span class="text-cyan-400">Convert</span>
+                    </h1>
+                    <p class="text-xs font-mono text-slate-500 uppercase tracking-wider">Font Việt Hóa Pro</p>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-1 rounded-2xl border border-[#1e1e3a] bg-[#111122] p-1">
+                <button class="nav-btn active rounded-xl px-4 py-2 text-sm font-medium transition-all" data-tab="upload">Tải lên</button>
+                <button class="nav-btn rounded-xl px-4 py-2 text-sm font-medium transition-all" data-tab="preview">Preview</button>
+                <button class="nav-btn rounded-xl px-4 py-2 text-sm font-medium transition-all" data-tab="glyphs">Glyph</button>
+                <button class="nav-btn rounded-xl px-4 py-2 text-sm font-medium transition-all" data-tab="ai-scan">AI Scan</button>
+                <button class="nav-btn rounded-xl px-4 py-2 text-sm font-medium transition-all" data-tab="batch">Batch</button>
+            </nav>
+        </div>
     </header>
 
-    <main class="app-main">
+    <!-- Main -->
+    <main class="app-main max-w-7xl mx-auto px-6 py-8">
+
         <!-- Upload Tab -->
         <section class="tab-panel active" id="tab-upload">
-            <div class="dropzone-container">
-                <div class="dropzone" id="dropzone">
-                    <div class="dropzone-content">
-                        <div class="dropzone-icon">
-                            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M32 56V32M32 32L20 44M32 32L44 44" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M32 8V24M32 24L24 16M32 24L40 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <rect x="8" y="8" width="48" height="48" rx="8" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
-                            </svg>
+            <div class="grid grid-cols-1 gap-8">
+                <!-- Upload Card -->
+                <div class="rounded-2xl border border-[#1e1e3a] bg-[#111122] p-1 glow-card-cyan-hover">
+                    <div class="rounded-xl bg-[#0b0b14] p-10 text-center">
+                        <div class="max-w-xl mx-auto">
+                            <div class="dropzone" id="dropzone">
+                                <div class="dropzone-content">
+                                    <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#1e1e3a] bg-[#1b1b35] text-cyan-400">
+                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="17 8 12 3 7 8"/>
+                                            <line x1="12" y1="3" x2="12" y2="15"/>
+                                        </svg>
+                                    </div>
+                                    <h2 class="font-heading text-2xl font-semibold text-slate-100 mb-2">Kéo thả hoặc nhấp để tải lên</h2>
+                                    <p class="text-sm text-slate-500 mb-6">Hỗ trợ TTF, OTF, WOFF, WOFF2</p>
+                                    <input type="file" id="file-input" accept=".ttf,.otf,.woff,.woff2" multiple hidden>
+                                    <button class="btn-upload inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-[#0b0b14] bg-cyan-400 hover:bg-cyan-300 transition-all shadow-[0_0_20px_rgba(34,211,238,0.25)]" onclick="document.getElementById('file-input').click()">
+                                        <span>Chọn tệp</span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                        <h2 class="dropzone-title">Kéo thả hoặc nhấp để tải lên</h2>
-                        <p class="dropzone-desc">Hỗ trợ TTF, OTF, WOFF, WOFF2</p>
-                        <input type="file" id="file-input" accept=".ttf,.otf,.woff,.woff2" multiple hidden>
-                        <button class="btn-upload" onclick="document.getElementById('file-input').click()">Chọn tệp</button>
                     </div>
                 </div>
-                <div class="demo-fonts">
-                    <p class="demo-label">Hoặc thử phông mẫu:</p>
-                    <div class="demo-buttons">
-                        <button class="demo-btn" data-font="roboto">Roboto</button>
-                        <button class="demo-btn" data-font="opensans">Open Sans</button>
-                        <button class="demo-btn" data-font="montserrat">Montserrat</button>
-                        <button class="demo-btn" data-font="lato">Lato</button>
+
+                <!-- Demo Fonts -->
+                <div class="rounded-2xl border border-[#1e1e3a] bg-[#111122] p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="h-px flex-1 bg-[#1e1e3a]"></div>
+                        <p class="text-xs font-mono text-slate-500 uppercase tracking-wider">Hoặc thử phông mẫu</p>
+                        <div class="h-px flex-1 bg-[#1e1e3a]"></div>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button class="demo-btn rounded-xl border border-[#1e1e3a] bg-[#1b1b35] px-5 py-2.5 text-sm font-medium text-slate-300 hover:border-pink-400 hover:text-pink-400 hover:shadow-[0_0_15px_rgba(244,63,94,0.15)] transition-all" data-font="roboto">Roboto</button>
+                        <button class="demo-btn rounded-xl border border-[#1e1e3a] bg-[#1b1b35] px-5 py-2.5 text-sm font-medium text-slate-300 hover:border-cyan-400 hover:text-cyan-400 hover:shadow-[0_0_15px_rgba(34,211,238,0.15)] transition-all" data-font="opensans">Open Sans</button>
+                        <button class="demo-btn rounded-xl border border-[#1e1e3a] bg-[#1b1b35] px-5 py-2.5 text-sm font-medium text-slate-300 hover:border-purple-400 hover:text-purple-400 hover:shadow-[0_0_15px_rgba(168,85,247,0.15)] transition-all" data-font="montserrat">Montserrat</button>
+                        <button class="demo-btn rounded-xl border border-[#1e1e3a] bg-[#1b1b35] px-5 py-2.5 text-sm font-medium text-slate-300 hover:border-emerald-400 hover:text-emerald-400 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all" data-font="lato">Lato</button>
                     </div>
                 </div>
-            </div>
-            
-            <div class="upload-progress hidden" id="upload-progress">
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progress-fill"></div>
+
+                <!-- Progress -->
+                <div class="upload-progress hidden" id="upload-progress">
+                    <div class="rounded-2xl border border-[#1e1e3a] bg-[#111122] p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono text-slate-500 uppercase tracking-wider">Tiến trình</span>
+                            <span class="progress-text text-sm font-mono text-cyan-400" id="progress-text">Đang xử lý...</span>
+                        </div>
+                        <div class="h-2 w-full rounded-full bg-[#1b1b35] overflow-hidden">
+                            <div class="progress-fill h-full rounded-full bg-gradient-to-r from-cyan-400 to-pink-400 shadow-[0_0_10px_rgba(34,211,238,0.4)] transition-all duration-500" id="progress-fill" style="width:0%"></div>
+                        </div>
+                    </div>
                 </div>
-                <p class="progress-text" id="progress-text">Đang xử lý...</p>
             </div>
         </section>
 
         <!-- Preview Tab -->
         <section class="tab-panel" id="tab-preview">
-            <div class="preview-controls">
-                <div class="control-group">
-                    <label>Văn bản mẫu</label>
-                    <textarea id="preview-text" rows="3">Tiếng Việt, còn gọi đơn giản là Việt ngữ, là ngôn ngữ của người Việt (người Kinh) và là ngôn ngữ chính thức tại Việt Nam.</textarea>
-                </div>
-                <div class="control-row">
-                    <div class="control-group">
-                        <label>Cỡ chữ</label>
-                        <input type="range" id="font-size" min="12" max="120" value="48">
-                        <span class="control-value" id="font-size-value">48px</span>
-                    </div>
-                    <div class="control-group">
-                        <label>Màu chữ</label>
-                        <input type="color" id="text-color" value="#ffffff">
-                    </div>
-                    <div class="control-group">
-                        <label>Màu nền</label>
-                        <input type="color" id="bg-color" value="#0b0b14">
-                    </div>
-                    <div class="control-group">
-                        <label>Kiểu chữ</label>
-                        <select id="font-style">
-                            <option value="normal">Thường</option>
-                            <option value="italic">Nghiêng</option>
-                            <option value="bold">Đậm</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="preview-comparison" id="preview-comparison">
-                <div class="preview-panel original">
-                    <div class="preview-header">
-                        <span class="preview-badge badge-original">Gốc</span>
-                        <h3>Font gốc</h3>
-                    </div>
-                    <div class="preview-content" id="preview-original">
-                        <p class="preview-placeholder">Chưa có font nào được tải lên</p>
+            <div class="grid grid-cols-1 gap-6">
+                <!-- Controls -->
+                <div class="rounded-2xl border border-[#1e1e3a] bg-[#111122] p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="control-group">
+                            <label class="block text-xs font-mono text-slate-500 uppercase tracking-wider mb-2">Văn bản mẫu</label>
+                            <textarea id="preview-text" rows="3" class="w-full rounded-xl border border-[#1e1e3a] bg-[#0b0b14] p-3 text-sm text-slate-200 placeholder-slate-600 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400/20 transition-all resize-y">Tiếng Việt, còn gọi đơn giản là Việt ngữ, là ngôn ngữ của người Việt (người Kinh) và là ngôn ngữ chính thức tại Việt Nam.</textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="control-group">
+                                <label class="block text-xs font-mono text-slate-500 uppercase tracking-wider mb-2">Cỡ chữ</label>
+                                <input type="range" id="font-size" min="12" max="120" value="48" class="w-full accent-cyan-400">
+                                <span class="control-value text-xs font-mono text-cyan-400 mt-1 block" id="font-size-value">48px</span>
+                            </div>
+                            <div class="control-group">
+                                <label class="block text-xs font-mono text-slate-500 uppercase tracking-wider mb-2">Kiểu chữ</label>
+                                <select id="font-style" class="w-full rounded-xl border border-[#1e1e3a] bg-[#0b0b14] px-3 py-2 text-sm text-slate-200 focus:border-cyan-400 focus:outline-none transition-all">
+                                    <option value="normal">Thường</option>
+                                    <option value="italic">Nghiêng</option>
+                                    <option value="bold">Đậm</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label class="block text-xs font-mono text-slate-500 uppercase tracking-wider mb-2">Màu chữ</label>
+                                <input type="color" id="text-color" value="#ffffff" class="h-10 w-full rounded-lg border border-[#1e1e3a] bg-[#0b0b14] p-1 cursor-pointer">
+                            </div>
+                            <div class="control-group">
+                                <label class="block text-xs font-mono text-slate-500 uppercase tracking-wider mb-2">Màu nền</label>
+                                <input type="color" id="bg-color" value="#0b0b14" class="h-10 w-full rounded-lg border border-[#1e1e3a] bg-[#0b0b14] p-1 cursor-pointer">
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="preview-divider">
-                    <div class="divider-line"></div>
-                    <span class="divider-label">VS</span>
-                    <div class="divider-line"></div>
-                </div>
-                <div class="preview-panel converted">
-                    <div class="preview-header">
-                        <span class="preview-badge badge-converted">Việt hóa</span>
-                        <h3>Font đã xử lý</h3>
+
+                <!-- Preview Panels -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="rounded-2xl border border-[#1e1e3a] bg-[#111122] overflow-hidden glow-card-cyan-hover">
+                        <div class="flex items-center gap-3 border-b border-[#1e1e3a] bg-[#1b1b35] px-5 py-3">
+                            <span class="preview-badge badge-original inline-flex items-center rounded-lg px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider">Gốc</span>
+                            <h3 class="font-heading text-sm font-semibold text-slate-200">Font gốc</h3>
+                        </div>
+                        <div class="preview-content min-h-[200px] p-6 flex items-center justify-center" id="preview-original">
+                            <p class="preview-placeholder text-sm text-slate-500">Chưa có font nào được tải lên</p>
+                        </div>
                     </div>
-                    <div class="preview-content" id="preview-converted">
-                        <p class="preview-placeholder">Chưa có font nào được xử lý</p>
+                    <div class="rounded-2xl border border-[#1e1e3a] bg-[#111122] overflow-hidden glow-card-pink-hover">
+                        <div class="flex items-center gap-3 border-b border-[#1e1e3a] bg-[#1b1b35] px-5 py-3">
+                            <span class="preview-badge badge-converted inline-flex items-center rounded-lg px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider">Việt hóa</span>
+                            <h3 class="font-heading text-sm font-semibold text-slate-200">Font đã xử lý</h3>
+                        </div>
+                        <div class="preview-content min-h-[200px] p-6 flex items-center justify-center" id="preview-converted">
+                            <p class="preview-placeholder text-sm text-slate-500">Chưa có font nào được xử lý</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-            
-            <div class="keyboard-tester">
-                <h3>Bàn phím gõ thử</h3>
-                <div class="keyboard-keys" id="keyboard-keys">
-                    <!-- Generated by JS -->
+
+                <!-- Keyboard -->
+                <div class="rounded-2xl border border-[#1e1e3a] bg-[#111122] p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="inline-flex h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.6)]"></span>
+                        <h3 class="font-heading text-base font-semibold text-slate-200">Bàn phím gõ thử</h3>
+                        <span class="text-xs font-mono text-slate-500">Xanh = có / Hồng = thiếu</span>
+                    </div>
+                    <div class="keyboard-keys flex flex-wrap gap-2 justify-center" id="keyboard-keys"></div>
                 </div>
             </div>
         </section>
 
         <!-- Glyph Tab -->
         <section class="tab-panel" id="tab-glyphs">
-            <div class="glyph-overview">
-                <div class="stat-card">
-                    <div class="stat-value" id="glyph-total">0</div>
-                    <div class="stat-label">Tổng glyph</div>
+            <div class="grid grid-cols-1 gap-6">
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="stat-card rounded-2xl border border-[#1e1e3a] bg-[#111122] p-5 text-center relative overflow-hidden group">
+                        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-cyan-400 to-pink-400 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="stat-value font-mono text-3xl font-bold text-cyan-400 mb-1" id="glyph-total">0</div>
+                        <div class="text-xs font-mono text-slate-500 uppercase tracking-wider">Tổng glyph</div>
+                    </div>
+                    <div class="stat-card rounded-2xl border border-[#1e1e3a] bg-[#111122] p-5 text-center relative overflow-hidden group">
+                        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-400 to-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="stat-value font-mono text-3xl font-bold text-emerald-400 mb-1" id="glyph-vi">0</div>
+                        <div class="text-xs font-mono text-slate-500 uppercase tracking-wider">Ký tự Việt</div>
+                    </div>
+                    <div class="stat-card rounded-2xl border border-[#1e1e3a] bg-[#111122] p-5 text-center relative overflow-hidden group">
+                        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-pink-400 to-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="stat-value font-mono text-3xl font-bold text-pink-400 mb-1" id="glyph-missing">0</div>
+                        <div class="text-xs font-mono text-slate-500 uppercase tracking-wider">Thiếu</div>
+                    </div>
+                    <div class="stat-card rounded-2xl border border-[#1e1e3a] bg-[#111122] p-5 text-center relative overflow-hidden group">
+                        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-purple-400 to-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="stat-value font-mono text-3xl font-bold text-purple-400 mb-1" id="glyph-percent">0%</div>
+                        <div class="text-xs font-mono text-slate-500 uppercase tracking-wider">Hoàn thiện</div>
+                    </div>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="glyph-vi">0</div>
-                    <div class="stat-label">Ký tự Việt</div>
+
+                <!-- Glyph Grid -->
+                <div class="rounded-2xl border border-[#1e1e3a] bg-[#111122] p-6">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.6)]"></span>
+                        <h3 class="font-heading text-base font-semibold text-slate-200">Bảng ký tự tiếng Việt</h3>
+                    </div>
+                    <div class="glyph-grid grid grid-cols-[repeat(auto-fill,minmax(80px,1fr))] gap-3" id="glyph-grid"></div>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="glyph-missing">0</div>
-                    <div class="stat-label">Thiếu</div>
+
+                <!-- Missing -->
+                <div class="rounded-2xl border border-[#1e1e3a] bg-[#111122] p-6">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="inline-flex h-2 w-2 rounded-full bg-pink-400 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></span>
+                        <h3 class="font-heading text-base font-semibold text-slate-200">Ký tự bị thiếu</h3>
+                    </div>
+                    <div class="missing-list flex flex-wrap gap-2" id="missing-list"></div>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="glyph-percent">0%</div>
-                    <div class="stat-label">Hoàn thiện</div>
-                </div>
-            </div>
-            
-            <div class="glyph-grid-container">
-                <h3>Bảng ký tự tiếng Việt</h3>
-                <div class="glyph-grid" id="glyph-grid"></div>
-            </div>
-            
-            <div class="glyph-missing-container">
-                <h3>Ký tự bị thiếu</h3>
-                <div class="missing-list" id="missing-list"></div>
             </div>
         </section>
 
         <!-- AI Scan Tab -->
         <section class="tab-panel" id="tab-ai-scan">
-            <div class="ai-scan-container">
-                <div class="ai-dropzone" id="ai-dropzone">
-                    <div class="ai-dropzone-content">
-                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                            <rect x="4" y="8" width="40" height="32" rx="4" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="18" cy="20" r="4" stroke="currentColor" stroke-width="2"/>
-                            <path d="M8 36L16 28L24 34L32 26L40 32" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        <h3>Tải ảnh chứa văn bản</h3>
-                        <p>AI sẽ nhận diện phông chữ và đề xuất từ Google Fonts</p>
-                        <input type="file" id="ai-file-input" accept="image/*" hidden>
-                        <button class="btn-upload" onclick="document.getElementById('ai-file-input').click()">Chọn ảnh</button>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- AI Dropzone -->
+                <div class="lg:col-span-1">
+                    <div class="rounded-2xl border border-[#1e1e3a] bg-[#111122] p-1 glow-card-purple-hover">
+                        <div class="rounded-xl bg-[#0b0b14] p-8 text-center">
+                            <div class="ai-dropzone" id="ai-dropzone">
+                                <div class="ai-dropzone-content">
+                                    <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#1e1e3a] bg-[#1b1b35] text-purple-400">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                                            <polyline points="21 15 16 10 5 21"/>
+                                        </svg>
+                                    </div>
+                                    <h3 class="font-heading text-lg font-semibold text-slate-100 mb-1">Tải ảnh chứa văn bản</h3>
+                                    <p class="text-xs text-slate-500 mb-5">AI sẽ nhận diện phông chữ và đề xuất từ Google Fonts</p>
+                                    <input type="file" id="ai-file-input" accept="image/*" hidden>
+                                    <button class="btn-upload inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-[#0b0b14] bg-purple-400 hover:bg-purple-300 transition-all shadow-[0_0_20px_rgba(168,85,247,0.25)]" onclick="document.getElementById('ai-file-input').click()">
+                                        Chọn ảnh
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="ai-preview" id="ai-preview"></div>
+
+                <!-- AI Preview -->
+                <div class="lg:col-span-2">
+                    <div class="rounded-2xl border border-[#1e1e3a] bg-[#111122] overflow-hidden min-h-[300px] flex items-center justify-center" id="ai-preview">
+                        <p class="text-sm text-slate-500">Ảnh phân tích sẽ hiển thị tại đây</p>
+                    </div>
+                </div>
             </div>
-            
-            <div class="ai-results hidden" id="ai-results">
-                <h3>Kết quả nhận diện</h3>
-                <div class="ai-suggestions" id="ai-suggestions"></div>
+
+            <!-- AI Results -->
+            <div class="ai-results hidden mt-6" id="ai-results">
+                <div class="rounded-2xl border border-[#1e1e3a] bg-[#111122] p-6">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="inline-flex h-2 w-2 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(168,85,247,0.6)]"></span>
+                        <h3 class="font-heading text-base font-semibold text-slate-200">Kết quả nhận diện</h3>
+                    </div>
+                    <div class="ai-suggestions grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="ai-suggestions"></div>
+                </div>
             </div>
         </section>
 
         <!-- Batch Tab -->
         <section class="tab-panel" id="tab-batch">
-            <div class="batch-queue">
-                <h3>Hàng đợi xử lý</h3>
-                <div class="batch-list" id="batch-list">
-                    <p class="batch-empty">Chưa có tệp nào trong hàng đợi</p>
+            <div class="grid grid-cols-1 gap-6">
+                <!-- Queue -->
+                <div class="rounded-2xl border border-[#1e1e3a] bg-[#111122] p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-3">
+                            <span class="inline-flex h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.6)]"></span>
+                            <h3 class="font-heading text-base font-semibold text-slate-200">Hàng đợi xử lý</h3>
+                        </div>
+                        <span class="text-xs font-mono text-slate-500" id="batch-count">0 tệp</span>
+                    </div>
+                    <div class="batch-list flex flex-col gap-3" id="batch-list">
+                        <p class="batch-empty text-center text-sm text-slate-500 py-8">Chưa có tệp nào trong hàng đợi</p>
+                    </div>
                 </div>
-            </div>
-            <div class="batch-actions">
-                <button class="btn-primary" id="batch-process-all">Xử lý tất cả</button>
-                <button class="btn-secondary" id="batch-clear">Xóa hàng đợi</button>
-            </div>
-            <div class="batch-results hidden" id="batch-results">
-                <h3>Kết quả</h3>
-                <div class="batch-results-list" id="batch-results-list"></div>
+
+                <!-- Actions -->
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <button class="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-[#0b0b14] bg-cyan-400 hover:bg-cyan-300 transition-all shadow-[0_0_20px_rgba(34,211,238,0.25)]" id="batch-process-all">Xử lý tất cả</button>
+                    <button class="btn-secondary inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold border border-[#1e1e3a] bg-[#1b1b35] text-slate-300 hover:border-pink-400 hover:text-pink-400 transition-all" id="batch-clear">Xóa hàng đợi</button>
+                </div>
+
+                <!-- Results -->
+                <div class="batch-results hidden" id="batch-results">
+                    <div class="rounded-2xl border border-[#1e1e3a] bg-[#111122] p-6">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.6)]"></span>
+                            <h3 class="font-heading text-base font-semibold text-slate-200">Kết quả</h3>
+                        </div>
+                        <div class="batch-results-list flex flex-col gap-3" id="batch-results-list"></div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer class="app-footer">
-        <p>Freex Convert Font Việt Hóa - Công cụ hỗ trợ nhà thiết kế & phát triển web</p>
+    <!-- Footer -->
+    <footer class="border-t border-[#1e1e3a] bg-[#0b0b14] mt-12">
+        <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-xs font-mono text-slate-600">Freex Convert Font Việt Hóa — Công cụ hỗ trợ nhà thiết kế & phát triển web</p>
+            <div class="flex items-center gap-4 text-xs font-mono text-slate-600">
+                <span class="text-cyan-400/60">TTF</span>
+                <span class="text-pink-400/60">OTF</span>
+                <span class="text-purple-400/60">WOFF</span>
+                <span class="text-emerald-400/60">WOFF2</span>
+            </div>
+        </div>
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js"></script>

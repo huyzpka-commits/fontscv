@@ -52,12 +52,12 @@
         batchList: document.getElementById('batch-list'),
         batchResults: document.getElementById('batch-results'),
         batchResultsList: document.getElementById('batch-results-list'),
+        batchCount: document.getElementById('batch-count'),
         sparkles: document.getElementById('sparkles')
     };
 
     // Initialize
     function init() {
-        setupSparkles();
         setupTabs();
         setupDropzone();
         setupPreviewControls();
@@ -65,29 +65,10 @@
         setupAI();
         setupBatch();
         setupDemoFonts();
+        setupCardGlow();
         
         // Generate keyboard keys
         renderKeyboard();
-    }
-
-    // Sparkles animation
-    function setupSparkles() {
-        const container = elements.sparkles;
-        if (!container) return;
-        
-        for (let i = 0; i < 50; i++) {
-            const sparkle = document.createElement('div');
-            sparkle.className = 'sparkle';
-            sparkle.style.left = Math.random() * 100 + '%';
-            sparkle.style.top = Math.random() * 100 + '%';
-            sparkle.style.animationDelay = Math.random() * 3 + 's';
-            sparkle.style.animationDuration = (2 + Math.random() * 3) + 's';
-            
-            const colors = ['var(--neon-cyan)', 'var(--neon-pink)', 'var(--neon-purple)'];
-            sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
-            
-            container.appendChild(sparkle);
-        }
     }
 
     // Tab switching
@@ -298,7 +279,7 @@
                     color: ${color};
                     font-style: ${style === 'italic' ? 'italic' : 'normal'};
                     font-weight: ${style === 'bold' ? '700' : '400'};
-                    text-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+                    text-shadow: 0 0 20px rgba(34, 211, 238, 0.12);
                 ">${escapeHtml(text)}</p>
             `;
         }
@@ -384,7 +365,7 @@
             elements.missingList.innerHTML = '';
             
             if (analysis.missingChars.length === 0) {
-                elements.missingList.innerHTML = '<p style="color: var(--neon-green);">Không có ký tự nào bị thiếu!</p>';
+                elements.missingList.innerHTML = '<p class="text-emerald-400 text-sm">Không có ký tự nào bị thiếu!</p>';
             } else {
                 analysis.missingChars.forEach(char => {
                     const tag = document.createElement('span');
@@ -407,7 +388,7 @@
         
         aiDz.addEventListener('dragover', (e) => {
             e.preventDefault();
-            aiDz.style.borderColor = 'var(--neon-purple)';
+            aiDz.style.borderColor = '#a855f7';
         });
         
         aiDz.addEventListener('dragleave', () => {
@@ -431,7 +412,7 @@
         // Show preview
         if (elements.aiPreview) {
             const url = URL.createObjectURL(file);
-            elements.aiPreview.innerHTML = `<img src="${url}" alt="Uploaded image">`;
+            elements.aiPreview.innerHTML = `<img src="${url}" alt="Uploaded image" style="max-width:100%;max-height:400px;border-radius:0.75rem;">`;
         }
         
         try {
@@ -441,7 +422,7 @@
             console.error('AI scan error:', err);
             if (elements.aiResults) {
                 elements.aiResults.classList.remove('hidden');
-                elements.aiSuggestions.innerHTML = '<p style="color: var(--neon-pink);">Không thể phân tích ảnh. Vui lòng thử lại.</p>';
+                elements.aiSuggestions.innerHTML = '<p class="text-pink-400 text-sm">Không thể phân tích ảnh. Vui lòng thử lại.</p>';
             }
         }
     }
@@ -506,6 +487,10 @@
 
     function renderBatchList() {
         if (!elements.batchList) return;
+        
+        if (elements.batchCount) {
+            elements.batchCount.textContent = state.batchQueue.length + ' tệp';
+        }
         
         if (state.batchQueue.length === 0) {
             elements.batchList.innerHTML = '<p class="batch-empty">Chưa có tệp nào trong hàng đợi</p>';
@@ -591,7 +576,7 @@
             div.className = 'batch-result-item ' + (result.success ? 'success' : 'error');
             div.innerHTML = `
                 <span class="batch-item-name">${result.name}</span>
-                <span style="color: ${result.success ? 'var(--neon-green)' : 'var(--neon-pink)'}; font-weight: 500;">${result.message}</span>
+                <span style="color: ${result.success ? '#34d399' : '#f43f5e'}; font-weight: 500;">${result.message}</span>
             `;
             elements.batchResultsList.appendChild(div);
         });
@@ -624,6 +609,21 @@
                     updateProgress(0, 'Lỗi tải phông mẫu: ' + err.message);
                     setTimeout(() => showProgress(false), 2000);
                 }
+            });
+        });
+    }
+
+    // Glow card interaction: mouse-following spotlight on glow-card hover wrappers
+    function setupCardGlow() {
+        const cards = document.querySelectorAll('[class*="glow-card"]');
+        
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--glow-x', `${x}px`);
+                card.style.setProperty('--glow-y', `${y}px`);
             });
         });
     }
