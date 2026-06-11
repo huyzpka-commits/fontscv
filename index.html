@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freex - Convert Font Việt Hóa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="sparkles-container" id="sparkles"></div>
+    
+    <header class="app-header">
+        <div class="header-brand">
+            <div class="logo">
+                <span class="logo-icon">F</span>
+                <span class="logo-text">Freex</span>
+            </div>
+            <p class="tagline">Convert Font Việt Hóa Pro</p>
+        </div>
+        <nav class="header-nav">
+            <button class="nav-btn active" data-tab="upload">Tải lên</button>
+            <button class="nav-btn" data-tab="preview">Preview</button>
+            <button class="nav-btn" data-tab="glyphs">Glyph</button>
+            <button class="nav-btn" data-tab="ai-scan">AI Scan</button>
+            <button class="nav-btn" data-tab="batch">Batch</button>
+        </nav>
+    </header>
+
+    <main class="app-main">
+        <!-- Upload Tab -->
+        <section class="tab-panel active" id="tab-upload">
+            <div class="dropzone-container">
+                <div class="dropzone" id="dropzone">
+                    <div class="dropzone-content">
+                        <div class="dropzone-icon">
+                            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M32 56V32M32 32L20 44M32 32L44 44" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M32 8V24M32 24L24 16M32 24L40 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <rect x="8" y="8" width="48" height="48" rx="8" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+                            </svg>
+                        </div>
+                        <h2 class="dropzone-title">Kéo thả hoặc nhấp để tải lên</h2>
+                        <p class="dropzone-desc">Hỗ trợ TTF, OTF, WOFF, WOFF2</p>
+                        <input type="file" id="file-input" accept=".ttf,.otf,.woff,.woff2" multiple hidden>
+                        <button class="btn-upload" onclick="document.getElementById('file-input').click()">Chọn tệp</button>
+                    </div>
+                </div>
+                <div class="demo-fonts">
+                    <p class="demo-label">Hoặc thử phông mẫu:</p>
+                    <div class="demo-buttons">
+                        <button class="demo-btn" data-font="roboto">Roboto</button>
+                        <button class="demo-btn" data-font="opensans">Open Sans</button>
+                        <button class="demo-btn" data-font="montserrat">Montserrat</button>
+                        <button class="demo-btn" data-font="lato">Lato</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="upload-progress hidden" id="upload-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="progress-text" id="progress-text">Đang xử lý...</p>
+            </div>
+        </section>
+
+        <!-- Preview Tab -->
+        <section class="tab-panel" id="tab-preview">
+            <div class="preview-controls">
+                <div class="control-group">
+                    <label>Văn bản mẫu</label>
+                    <textarea id="preview-text" rows="3">Tiếng Việt, còn gọi đơn giản là Việt ngữ, là ngôn ngữ của người Việt (người Kinh) và là ngôn ngữ chính thức tại Việt Nam.</textarea>
+                </div>
+                <div class="control-row">
+                    <div class="control-group">
+                        <label>Cỡ chữ</label>
+                        <input type="range" id="font-size" min="12" max="120" value="48">
+                        <span class="control-value" id="font-size-value">48px</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Màu chữ</label>
+                        <input type="color" id="text-color" value="#ffffff">
+                    </div>
+                    <div class="control-group">
+                        <label>Màu nền</label>
+                        <input type="color" id="bg-color" value="#0b0b14">
+                    </div>
+                    <div class="control-group">
+                        <label>Kiểu chữ</label>
+                        <select id="font-style">
+                            <option value="normal">Thường</option>
+                            <option value="italic">Nghiêng</option>
+                            <option value="bold">Đậm</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="preview-comparison" id="preview-comparison">
+                <div class="preview-panel original">
+                    <div class="preview-header">
+                        <span class="preview-badge badge-original">Gốc</span>
+                        <h3>Font gốc</h3>
+                    </div>
+                    <div class="preview-content" id="preview-original">
+                        <p class="preview-placeholder">Chưa có font nào được tải lên</p>
+                    </div>
+                </div>
+                <div class="preview-divider">
+                    <div class="divider-line"></div>
+                    <span class="divider-label">VS</span>
+                    <div class="divider-line"></div>
+                </div>
+                <div class="preview-panel converted">
+                    <div class="preview-header">
+                        <span class="preview-badge badge-converted">Việt hóa</span>
+                        <h3>Font đã xử lý</h3>
+                    </div>
+                    <div class="preview-content" id="preview-converted">
+                        <p class="preview-placeholder">Chưa có font nào được xử lý</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="keyboard-tester">
+                <h3>Bàn phím gõ thử</h3>
+                <div class="keyboard-keys" id="keyboard-keys">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Glyph Tab -->
+        <section class="tab-panel" id="tab-glyphs">
+            <div class="glyph-overview">
+                <div class="stat-card">
+                    <div class="stat-value" id="glyph-total">0</div>
+                    <div class="stat-label">Tổng glyph</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="glyph-vi">0</div>
+                    <div class="stat-label">Ký tự Việt</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="glyph-missing">0</div>
+                    <div class="stat-label">Thiếu</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="glyph-percent">0%</div>
+                    <div class="stat-label">Hoàn thiện</div>
+                </div>
+            </div>
+            
+            <div class="glyph-grid-container">
+                <h3>Bảng ký tự tiếng Việt</h3>
+                <div class="glyph-grid" id="glyph-grid"></div>
+            </div>
+            
+            <div class="glyph-missing-container">
+                <h3>Ký tự bị thiếu</h3>
+                <div class="missing-list" id="missing-list"></div>
+            </div>
+        </section>
+
+        <!-- AI Scan Tab -->
+        <section class="tab-panel" id="tab-ai-scan">
+            <div class="ai-scan-container">
+                <div class="ai-dropzone" id="ai-dropzone">
+                    <div class="ai-dropzone-content">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect x="4" y="8" width="40" height="32" rx="4" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="18" cy="20" r="4" stroke="currentColor" stroke-width="2"/>
+                            <path d="M8 36L16 28L24 34L32 26L40 32" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <h3>Tải ảnh chứa văn bản</h3>
+                        <p>AI sẽ nhận diện phông chữ và đề xuất từ Google Fonts</p>
+                        <input type="file" id="ai-file-input" accept="image/*" hidden>
+                        <button class="btn-upload" onclick="document.getElementById('ai-file-input').click()">Chọn ảnh</button>
+                    </div>
+                </div>
+                <div class="ai-preview" id="ai-preview"></div>
+            </div>
+            
+            <div class="ai-results hidden" id="ai-results">
+                <h3>Kết quả nhận diện</h3>
+                <div class="ai-suggestions" id="ai-suggestions"></div>
+            </div>
+        </section>
+
+        <!-- Batch Tab -->
+        <section class="tab-panel" id="tab-batch">
+            <div class="batch-queue">
+                <h3>Hàng đợi xử lý</h3>
+                <div class="batch-list" id="batch-list">
+                    <p class="batch-empty">Chưa có tệp nào trong hàng đợi</p>
+                </div>
+            </div>
+            <div class="batch-actions">
+                <button class="btn-primary" id="batch-process-all">Xử lý tất cả</button>
+                <button class="btn-secondary" id="batch-clear">Xóa hàng đợi</button>
+            </div>
+            <div class="batch-results hidden" id="batch-results">
+                <h3>Kết quả</h3>
+                <div class="batch-results-list" id="batch-results-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Freex Convert Font Việt Hóa - Công cụ hỗ trợ nhà thiết kế & phát triển web</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js"></script>
+    <script src="js/fontProcessor.js"></script>
+    <script src="js/aiScanner.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
